@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园论坛</title>
+<link href="/style.css" rel="stylesheet">
+</head><body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="/" class="navbar-brand">🏫 校园论坛</a>
+  <div class="navbar-right">
+    <a href="/search">🔍 搜索</a>
+    <% if (locals.user) { %><a href="/profile"><%= user.nickname %></a><a href="/logout">退出</a>
+    <% } else { %><a href="/login">登录</a><a href="/register">注册</a><% } %>
+  </div>
+</div></nav>
+
+<div class="container">
+  <div class="section-tabs">
+    <a href="/" class="section-tab <%= !currentSection ? 'active' : '' %>">全部</a>
+    <% sections.forEach(s => { %>
+      <a href="/?section=<%= encodeURIComponent(s) %>" class="section-tab <%= currentSection === s ? 'active' : '' %>"><%= s %></a>
+    <% }) %>
+  </div>
+
+  <% if (posts.length > 0) { %>
+    <% posts.forEach(p => { %>
+      <div class="card post-card" onclick="window.location.href='/posts/<%= p.id %>'">
+        <div class="card-body">
+          <div><span class="post-section"><%= p.section %></span><% if (p.isPinned) { %><span class="pinned-badge">📌 置顶</span><% } %></div>
+          <div class="post-title"><%= p.title %></div>
+          <div class="post-content"><%= p.content %></div>
+          <div class="post-meta">
+            <span><%= p.isAnonymous ? '匿名用户' : p.authorName %></span>
+            <span class="post-stats"><span>💬 <%= p.commentCount %></span><span>👍 <%= p.likeCount %></span></span>
+            <span style="margin-left:auto"><%= formatTime(p.createdAt) %></span>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state"><div class="icon">📭</div><h4 style="margin-bottom:8px">暂无内容</h4><p class="text-muted">还没有帖子，来发布第一条吧！</p>
+      <a href="<%= user ? '/posts/create' : '/login' %>" class="btn btn-primary mt-3"><%= user ? '发布帖子' : '登录后发布' %></a>
+    </div>
+  <% } %>
+
+  <% if (totalPages > 1) { %>
+  <div class="pagination">
+    <a href="/?section=<%= encodeURIComponent(currentSection) %>&page=<%= page-1 %>" class="page-link <%= page <= 1 ? 'active' : '' %>">上一页</a>
+    <% for (let i = 1; i <= totalPages; i++) { %>
+      <a href="/?section=<%= encodeURIComponent(currentSection) %>&page=<%= i %>" class="page-link <%= i === page ? 'active' : '' %>"><%= i %></a>
+    <% } %>
+    <a href="/?section=<%= encodeURIComponent(currentSection) %>&page=<%= page+1 %>" class="page-link <%= page >= totalPages ? 'active' : '' %>">下一页</a>
+  </div>
+  <% } %>
+</div>
+</body></html>

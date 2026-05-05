@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发布帖子 - 校园论坛</title><link href="/style.css" rel="stylesheet">
+</head><body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="/" class="navbar-brand">🏫 校园论坛</a>
+  <a href="/">← 返回首页</a>
+</div></nav>
+<div class="container">
+  <div class="card" style="max-width:700px;margin:0 auto"><div class="card-body" style="padding:32px">
+    <h4 style="margin-bottom:20px">发布新帖</h4>
+    <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+    <form method="post" action="/posts/create">
+      <div class="mb-3"><label>分区 <span class="text-danger">*</span></label>
+        <select name="section" required><option value="">请选择分区</option>
+          <% sections.forEach(s => { %><option value="<%= s %>"><%= s %></option><% }) %>
+        </select>
+      </div>
+      <div class="mb-3"><label>标题 <span class="text-danger">*</span> <span class="text-muted" style="font-size:12px">（最多50字）</span></label>
+        <input type="text" name="title" placeholder="请输入标题" required maxlength="50">
+      </div>
+      <div class="mb-3"><label>正文 <span class="text-danger">*</span> <span class="text-muted" style="font-size:12px">（最多2000字）</span></label>
+        <textarea name="content" rows="8" placeholder="请输入正文内容" required maxlength="2000"></textarea>
+      </div>
+      <div class="mb-3"><label><input type="checkbox" name="isAnonymous" value="true"> 匿名发帖（不显示我的昵称）</label></div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary" style="padding:10px 40px">发 布</button>
+        <a href="/" class="btn btn-outline" style="padding:10px 40px">取消</a>
+      </div>
+    </form>
+  </div></div>
+</div>
+</body></html>

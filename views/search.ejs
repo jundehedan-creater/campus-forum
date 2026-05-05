@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索 - 校园论坛</title><link href="/style.css" rel="stylesheet">
+</head><body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="/" class="navbar-brand">🏫 校园论坛</a>
+  <a href="/">← 返回首页</a>
+</div></nav>
+<div class="container">
+  <div class="search-box">
+    <form method="get" action="/search" class="d-flex flex-1 gap-2">
+      <input type="text" name="keyword" placeholder="搜索帖子关键词..." value="<%= keyword %>" required style="flex:1">
+      <button type="submit" class="btn btn-primary">🔍 搜索</button>
+    </form>
+  </div>
+
+  <% if (searched) { %>
+    <h5 style="margin-bottom:16px"><%= pageTitle || '找到 ' + total + ' 个结果' %></h5>
+    <% if (posts.length > 0) { %>
+      <% posts.forEach(p => { %>
+        <div class="card post-card" onclick="window.location.href='/posts/<%= p.id %>'">
+          <div class="card-body">
+            <div><span class="post-section"><%= p.section %></span></div>
+            <div class="post-title"><%= p.title %></div>
+            <div class="post-content"><%= p.content %></div>
+            <div class="post-meta">
+              <span><%= p.isAnonymous ? '匿名用户' : p.authorName %></span>
+              <span class="post-stats"><span>💬 <%= p.commentCount %></span><span>👍 <%= p.likeCount %></span></span>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state"><div class="icon">🔍</div><h5>未找到相关结果</h5><p class="text-muted">试试其他关键词</p></div>
+    <% } %>
+  <% } else { %>
+    <div class="empty-state"><div class="icon">🔍</div><h5>搜索校园论坛</h5><p class="text-muted">输入关键词搜索帖子</p></div>
+  <% } %>
+</div>
+</body></html>

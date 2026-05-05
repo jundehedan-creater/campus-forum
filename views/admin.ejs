@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 - 校园论坛</title><link href="/style.css" rel="stylesheet">
+</head><body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="/" class="navbar-brand">🏫 校园论坛</a>
+  <a href="/">← 返回首页</a>
+</div></nav>
+<div class="container">
+  <% if (needVerify) { %>
+    <div style="max-width:400px;margin:80px auto">
+      <div class="card"><div class="card-body" style="padding:32px">
+        <h4 style="margin-bottom:16px">管理员验证</h4>
+        <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+        <form method="post" action="/admin/verify">
+          <div class="mb-3"><input type="password" name="password" placeholder="请输入管理员密码" required></div>
+          <button type="submit" class="btn btn-primary w-100" style="padding:12px">验证</button>
+        </form>
+      </div></div>
+    </div>
+  <% } else { %>
+    <div class="card"><div class="card-body"><h4>管理面板</h4><p class="text-muted">管理员：<%= user.nickname %></p></div></div>
+    <div class="card"><div class="card-body">
+      <h5 style="margin-bottom:12px">帖子管理</h5>
+      <% if (posts.length > 0) { %>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>标题</th><th>分区</th><th>作者</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody>
+            <% posts.forEach(p => { %>
+            <tr>
+              <td><%= p.title %></td>
+              <td><span class="post-section"><%= p.section %></span></td>
+              <td><%= p.authorName %></td>
+              <td><%= p.isPinned ? '📌 置顶' : '正常' %></td>
+              <td>
+                <form method="post" action="/admin/pin/<%= p.id %>" style="display:inline">
+                  <button type="submit" class="btn btn-sm <%= p.isPinned ? 'btn-outline' : 'btn-primary' %>"><%= p.isPinned ? '取消置顶' : '置顶' %></button>
+                </form>
+                <form method="post" action="/admin/delete/<%= p.id %>" style="display:inline" onsubmit="return confirm('确定要删除吗？')">
+                  <button type="submit" class="btn btn-sm btn-danger" style="margin-left:4px">删除</button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } else { %><div class="empty-state"><p>暂无帖子</p></div><% } %>
+    </div></div>
+  <% } %>
+</div>
+</body></html>

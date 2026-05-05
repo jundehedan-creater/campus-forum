@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注册 - 校园论坛</title><link href="/style.css" rel="stylesheet">
+</head><body style="background:#f5f5f5">
+<div class="auth-card card"><div class="card-body" style="padding:40px">
+  <div class="auth-title"><h3>创建账号</h3><p class="text-muted">加入校园论坛</p></div>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <form method="post" action="/register">
+    <div class="mb-3"><label>学号 <span class="text-danger">*</span></label><input type="text" name="studentId" placeholder="请输入学号" required maxlength="20"></div>
+    <div class="mb-3"><label>昵称 <span class="text-danger">*</span></label><input type="text" name="nickname" placeholder="请输入昵称（最多20字）" required maxlength="20"></div>
+    <div class="mb-3"><label>密码 <span class="text-danger">*</span></label><input type="password" name="password" placeholder="至少6位" required minlength="6"></div>
+    <div class="mb-3"><label>确认密码 <span class="text-danger">*</span></label><input type="password" name="confirmPassword" placeholder="请再次输入密码" required></div>
+    <div class="mb-3"><label>学院 <span class="text-danger">*</span></label>
+      <select name="college" required><option value="">请选择学院</option>
+        <option>计算机科学与技术学院</option><option>电子信息工程学院</option><option>数学与统计学院</option>
+        <option>外国语学院</option><option>经济管理学院</option><option>人文社会科学学院</option>
+        <option>物理与光电工程学院</option><option>化学与生命科学学院</option><option>其他</option>
+      </select>
+    </div>
+    <div class="mb-3"><label>年级 <span class="text-danger">*</span></label>
+      <select name="grade" required><option value="">请选择年级</option>
+        <option>2023级</option><option>2024级</option><option>2025级</option><option>2026级</option><option>其他</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary w-100" style="padding:12px;font-size:16px">注 册</button>
+  </form>
+  <div class="text-center mt-3"><a href="/login" style="color:#4A90D9">已有账号？返回登录</a></div>
+</div></div>
+</body></html>

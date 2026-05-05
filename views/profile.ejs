@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人主页 - 校园论坛</title><link href="/style.css" rel="stylesheet">
+</head><body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="/" class="navbar-brand">🏫 校园论坛</a>
+  <a href="/">← 返回首页</a>
+</div></nav>
+<div class="container">
+  <div class="profile-header">
+    <div class="profile-avatar"><%= user.nickname[0] %></div>
+    <div>
+      <h4 style="margin-bottom:4px"><%= user.nickname %></h4>
+      <p class="text-muted"><%= user.college %> · <%= user.grade %></p>
+      <p class="text-muted" style="font-size:12px">学号：<%= user.studentId %></p>
+    </div>
+  </div>
+
+  <div class="card"><div class="card-body">
+    <div class="stats">
+      <div class="stat"><div class="num"><%= postCount %></div><div class="label">帖子</div></div>
+      <div class="stat"><div class="num"><%= commentCount %></div><div class="label">评论</div></div>
+      <div class="stat"><div class="num"><%= likeCount %></div><div class="label">获赞</div></div>
+    </div>
+  </div></div>
+
+  <div class="list-group">
+    <a href="/search?type=myPosts" class="list-item"><span>我的帖子</span><span class="text-muted">›</span></a>
+    <a href="/profile" class="list-item"><span>我的评论</span><span class="text-muted">›</span></a>
+    <a href="/profile" class="list-item"><span>我的点赞</span><span class="text-muted">›</span></a>
+    <% if (user.isAdmin) { %><a href="/admin" class="list-item"><span style="color:#e67e22">管理后台</span><span class="text-muted">›</span></a><% } %>
+  </div>
+
+  <div class="text-center mt-4"><a href="/logout" class="btn btn-outline" style="padding:10px 40px;color:#e74c3c;border-color:#e74c3c">退出登录</a></div>
+</div>
+</body></html>

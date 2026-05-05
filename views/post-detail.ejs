@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= post.title %> - 校园论坛</title><link href="/style.css" rel="stylesheet">
+</head><body>
+<nav class="navbar"><div class="navbar-inner">
+  <a href="/" class="navbar-brand">🏫 校园论坛</a>
+  <a href="javascript:history.back()">← 返回</a>
+</div></nav>
+<div class="container">
+  <div class="card"><div class="card-body" style="padding:24px">
+    <div class="d-flex align-center gap-2" style="margin-bottom:8px">
+      <span class="post-section"><%= post.section %></span>
+      <% if (post.isPinned) { %><span class="text-warning" style="font-size:12px">📌 置顶</span><% } %>
+    </div>
+    <div class="post-detail-title"><%= post.title %></div>
+    <div class="d-flex align-center gap-2 text-muted" style="font-size:13px;margin-bottom:16px">
+      <span><%= post.isAnonymous ? '匿名用户' : post.authorName %></span>
+      <span>·</span>
+      <span><%= post.createdAt %></span>
+    </div>
+    <hr>
+    <div class="post-detail-body"><%= post.content %></div>
+  </div></div>
+
+  <!-- 举报 -->
+  <div class="text-right" style="text-align:right;margin-bottom:12px">
+    <button class="btn btn-sm btn-outline" onclick="reportPost()">🚩 举报</button>
+  </div>
+
+  <!-- 评论 -->
+  <div class="card"><div class="card-body" style="padding:24px">
+    <h5 style="margin-bottom:16px">评论（<%= post.commentCount %>）</h5>
+    <% if (comments.length > 0) { %>
+      <% comments.forEach(c => { %>
+        <div class="comment">
+          <div class="d-flex align-center gap-2">
+            <span class="comment-author"><%= c.authorName %></span>
+            <span class="comment-time"><%= formatTime(c.createdAt) %></span>
+          </div>
+          <div class="comment-body"><%= c.content %></div>
+          <% if (c.replies && c.replies.length > 0) { %>
+            <div class="sub-comments">
+              <% c.replies.forEach(r => { %>
+                <div class="sub-comment"><span class="sub-reply-name"><%= r.authorName %></span><% if (r.replyToName) { %> 回复 <span class="sub-reply-name"><%= r.replyToName %></span><% } %>：<%= r.content %></div>
+              <% }) %>
+            </div>
+          <% } %>
+          <div class="mt-2"><button class="btn btn-sm btn-outline" onclick="replyTo(<%= c.id %>,'<%= c.authorName %>')">回复</button>
+          <% if (user && user.isAdmin) { %> | <a href="/admin/deleteComment/<%= c.id %>" class="text-danger" style="font-size:12px" onclick="return confirm('确定删除？')">删除</a><% } %>
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <div class="text-center text-muted" style="padding:20px 0">暂无评论，来说两句吧</div>
+    <% } %>
+  </div>
+</div>
+
+<!-- 底部固定栏 -->
+<div class="bottom-bar"><div class="bottom-bar-inner">
+  <form method="post" action="/posts/<%= post.id %>/like" style="display:inline">
+    <button type="submit" class="btn-like <%= isLiked ? 'liked' : '' %>"><%= isLiked ? '❤️' : '🤍' %> <%= post.likeCount %></button>
+  </form>
+  <div class="comment-input">
+    <form method="post" action="/posts/<%= post.id %>/comment" class="d-flex flex-1" style="gap:8px">
+      <input type="text" name="content" id="commentInput" placeholder="说点什么..." required maxlength="500" style="border:none;background:transparent;flex:1;outline:none;padding:8px 0">
+      <input type="hidden" name="parentId" id="parentId" value="">
+      <button type="submit" class="send-btn" id="sendBtn">发送</button>
+    </form>
+  </div>
+</div></div>
+
+<!-- 举报表单 -->
+<form method="post" action="/posts/<%= post.id %>/report" id="reportForm" style="display:none">
+  <input type="hidden" name="reason" id="reportReason">
+</form>
+
+<script>
+function replyTo(id, name) {
+  document.getElementById('parentId').value = id;
+  document.getElementById('commentInput').placeholder = '回复 ' + name + '：';
+  document.getElementById('commentInput').focus();
+}
+function reportPost() {
+  const r = prompt('请输入举报原因：');
+  if (r && r.trim()) { document.getElementById('reportReason').value = r; document.getElementById('reportForm').submit(); }
+}
+</script>
+</body></html>
